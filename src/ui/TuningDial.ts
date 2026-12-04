@@ -168,6 +168,9 @@ export class TuningDial {
   }
 
   private draw(pos: number): void {
+    // Keep backing store synced with CSS box (prevents aspect/center drift on mobile resize)
+    this.resize();
+
     const ctx = this.ctx;
     const w = this.canvas.width;
     const h = this.canvas.height;
@@ -177,31 +180,44 @@ export class TuningDial {
 
     ctx.clearRect(0, 0, w, h);
 
-    const centerX = w * 0.5;
-    const baseY = h * 0.68;
+    const centerX = Math.round(w * 0.5) + 0.5;
+    const baseY = Math.round(h * 0.68) + 0.5;
     const unitPx = this.getUnitCssPx() * dpr;
 
-    ctx.strokeStyle = 'rgba(242, 234, 222, 0.14)';
-    ctx.lineWidth = Math.max(1, dpr * 0.75);
+    // Symmetric full-width horizontal rail with soft edge fade
+    const railGrad = ctx.createLinearGradient(w * 0.04, 0, w * 0.96, 0);
+    railGrad.addColorStop(0, 'rgba(242, 234, 222, 0)');
+    railGrad.addColorStop(0.18, 'rgba(242, 234, 222, 0.22)');
+    railGrad.addColorStop(0.5, 'rgba(242, 234, 222, 0.28)');
+    railGrad.addColorStop(0.82, 'rgba(242, 234, 222, 0.22)');
+    railGrad.addColorStop(1, 'rgba(242, 234, 222, 0)');
+    ctx.strokeStyle = railGrad;
+    ctx.lineWidth = Math.max(1, dpr * 0.85);
     ctx.beginPath();
-    ctx.moveTo(w * 0.06, baseY);
-    ctx.lineTo(w * 0.94, baseY);
+    ctx.moveTo(w * 0.04, baseY);
+    ctx.lineTo(w * 0.96, baseY);
     ctx.stroke();
 
-    for (let i = 0; i <= maxPos * 20; i++) {
+    // Draw symmetric lead-in/lead-out minor ticks so ruler never looks lopsided at ends
+    const minTickIdx = -40;
+    const maxTickIdx = maxPos * 20 + 40;
+    for (let i = minTickIdx; i <= maxTickIdx; i++) {
       const tickVal = i * 0.05;
       const x = centerX + (tickVal - pos) * unitPx;
       if (x < w * 0.04 || x > w * 0.96) continue;
 
-      const edgeFade = Math.max(0, 1 - Math.pow(Math.abs(x - centerX) / (w * 0.47), 2));
-      const isMajor = i % 20 === 0;
+      const edgeFade = Math.max(0, 1 - Math.pow(Math.abs(x - centerX) / (w * 0.46), 2));
+      const inRange = i >= 0 && i <= maxPos * 20;
+      const isMajor = inRange && i % 20 === 0;
       const isMid = i % 5 === 0;
       const tickH = (isMajor ? 14 : isMid ? 8 : 4.5) * dpr;
 
       ctx.strokeStyle = isMajor
-        ? `rgba(232, 155, 84, ${0.85 * edgeFade})`
-        : `rgba(242, 234, 222, ${(isMid ? 0.36 : 0.18) * edgeFade})`;
-      ctx.lineWidth = Math.max(1, dpr * (isMajor ? 1.3 : 0.8));
+        ? `rgba(232, 155, 84, ${0.88 * edgeFade})`
+        : inRange
+          ? `rgba(242, 234, 222, ${(isMid ? 0.40 : 0.22) * edgeFade})`
+          : `rgba(242, 234, 222, ${(isMid ? 0.16 : 0.09) * edgeFade})`;
+      ctx.lineWidth = Math.max(1, dpr * (isMajor ? 1.4 : 0.85));
 
       ctx.beginPath();
       ctx.moveTo(x, baseY - tickH * 0.5);
@@ -213,6 +229,7 @@ export class TuningDial {
     const activeLabelPx = isNarrow ? 16 : 16;
     const idleLabelPx = isNarrow ? 14 : 14;
     ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
     ctx.save();
     ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
     ctx.shadowBlur = 8 * dpr;
@@ -226,12 +243,13 @@ export class TuningDial {
       ctx.fillStyle = isCurrent
         ? `rgba(255, 246, 232, ${0.99 * active})`
         : `rgba(246, 240, 232, ${0.82 * active})`;
-      ctx.fillText(st.dialLabel, x, baseY - 20 * dpr);
+      ctx.fillText(st.dialLabel, x, baseY - 21 * dpr);
     }
     ctx.restore();
 
-    ctx.strokeStyle = 'rgba(232, 138, 66, 0.95)';
-    ctx.lineWidth = Math.max(1.2, 1.4 * dpr);
+    // Crisp center alignment needle
+    ctx.strokeStyle = 'rgba(232, 138, 66, 0.98)';
+    ctx.lineWidth = Math.max(1.5, 1.6 * dpr);
     ctx.beginPath();
     ctx.moveTo(centerX, baseY - 12 * dpr);
     ctx.lineTo(centerX, baseY + 12 * dpr);

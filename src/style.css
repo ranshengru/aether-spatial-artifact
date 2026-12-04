@@ -283,12 +283,15 @@ body {
 
 .sub-notch {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: none;
   background: transparent;
   padding: 6px 12px;
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   color: rgba(246, 240, 232, 0.74);
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.92);
   cursor: pointer;
@@ -386,8 +389,10 @@ body {
 .ignition-label {
   font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.20em;
-  color: rgba(248, 240, 228, 0.90);
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  text-align: center;
+  color: rgba(248, 240, 228, 0.92);
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
 }
 
@@ -432,6 +437,9 @@ body {
 }
 
 .band-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid rgba(242, 234, 222, 0.24);
   background: rgba(14, 12, 11, 0.68);
   backdrop-filter: blur(10px);
@@ -441,7 +449,7 @@ body {
   border-radius: 999px;
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
   transition: all 0.22s ease;
@@ -749,7 +757,7 @@ body {
     top: max(12px, calc(env(safe-area-inset-top) + 8px));
     left: max(12px, calc(env(safe-area-inset-left) + 8px));
     right: max(12px, calc(env(safe-area-inset-right) + 8px));
-    justify-content: flex-end;
+    justify-content: center;
     gap: 8px;
   }
 
@@ -757,12 +765,14 @@ body {
     min-height: 38px;
     padding: 7px 13px;
     font-size: 13.5px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
   }
 
   .postcard-stamp {
-    left: max(14px, calc(env(safe-area-inset-left) + 10px));
+    left: 14px;
+    right: 14px;
     top: max(58px, calc(env(safe-area-inset-top) + 54px));
+    text-align: center;
     font-size: 13px;
   }
 
@@ -793,21 +803,26 @@ body {
     min-height: 38px;
     padding: 6px 2px;
     font-size: 13.5px;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     white-space: nowrap;
     text-align: center;
   }
 
   .sub-notch-bar {
     width: 100%;
-    gap: 10px;
+    max-width: 320px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
     margin-bottom: 4px;
   }
 
   .sub-notch {
-    padding: 7px 10px;
+    width: 100%;
+    padding: 7px 4px;
     font-size: 14.5px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0;
+    text-align: center;
   }
 
   .dial-canvas {
@@ -815,11 +830,13 @@ body {
   }
 
   .dial-hint {
+    width: 100%;
     font-size: 13px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.01em;
     white-space: normal;
     line-height: 1.45;
-    padding: 0 4px;
+    padding: 0 6px;
+    text-align: center;
   }
 
   /* Native-style Bottom Sheet for Layer Mixer on Mobile */
@@ -889,8 +906,10 @@ body {
     min-height: 42px;
   }
 
-  /* Single unified scroll on mobile bottom sheet (no double nested scrollbar) */
+  /* Single unified scroll on mobile bottom sheet + crisp 2-column aligned grid */
   .mixer-sound-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     max-height: none;
     overflow-y: visible;
     gap: 8px;
@@ -898,9 +917,12 @@ body {
   }
 
   .mixer-sound-pill {
-    min-height: 40px;
-    padding: 8px 13px;
-    font-size: 14.5px;
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 14px;
+    text-align: center;
   }
 
   .mixer-layer-name {
