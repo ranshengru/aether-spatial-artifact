@@ -33,7 +33,7 @@ export class TuningDial {
 
   private getUnitCssPx(): number {
     const cssW = this.canvas.clientWidth || window.innerWidth || 580;
-    return clamp(cssW * 0.27, 88, 128);
+    return clamp(cssW * 0.31, 108, 146);
   }
 
   resize(): void {
@@ -178,7 +178,7 @@ export class TuningDial {
     ctx.clearRect(0, 0, w, h);
 
     const centerX = w * 0.5;
-    const baseY = h * 0.64;
+    const baseY = h * 0.68;
     const unitPx = this.getUnitCssPx() * dpr;
 
     ctx.strokeStyle = 'rgba(242, 234, 222, 0.14)';
@@ -209,19 +209,21 @@ export class TuningDial {
       ctx.stroke();
     }
 
-    const labelPx = (this.canvas.clientWidth || 580) <= 480 ? 11 : 10.5;
-    ctx.font = `${Math.round(labelPx * dpr)}px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif`;
+    const isNarrow = (this.canvas.clientWidth || 580) <= 520;
+    const activeLabelPx = isNarrow ? 15 : 14;
+    const idleLabelPx = isNarrow ? 13.5 : 13;
     ctx.textAlign = 'center';
     for (const st of bandScenes) {
       const x = centerX + (st.pos - pos) * unitPx;
-      if (x < w * 0.06 || x > w * 0.94) continue;
+      if (x < w * 0.05 || x > w * 0.95) continue;
       const dist = Math.abs(st.pos - pos);
-      const active = clamp(1 - dist * 1.25, 0.28, 1);
-      ctx.fillStyle =
-        dist < 0.25
-          ? `rgba(245, 226, 200, ${0.92 * active})`
-          : `rgba(242, 234, 222, ${0.42 * active})`;
-      ctx.fillText(st.dialLabel, x, baseY - 16 * dpr);
+      const isCurrent = dist < 0.28;
+      const active = clamp(1 - dist * 1.1, 0.48, 1);
+      ctx.font = `${isCurrent ? 600 : 400} ${Math.round((isCurrent ? activeLabelPx : idleLabelPx) * dpr)}px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif`;
+      ctx.fillStyle = isCurrent
+        ? `rgba(255, 242, 224, ${0.98 * active})`
+        : `rgba(244, 236, 226, ${0.72 * active})`;
+      ctx.fillText(st.dialLabel, x, baseY - 19 * dpr);
     }
 
     ctx.strokeStyle = 'rgba(232, 138, 66, 0.95)';

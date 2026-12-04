@@ -1,7 +1,7 @@
 :root {
   --bg: #030304;
-  --ink: rgba(242, 234, 222, 0.88);
-  --ink-muted: rgba(242, 234, 222, 0.44);
+  --ink: rgba(248, 242, 233, 0.94);
+  --ink-muted: rgba(244, 236, 225, 0.72);
   --amber: #e89b54;
   --amber-soft: rgba(232, 155, 84, 0.28);
   --hud-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -94,16 +94,17 @@ body {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 32px;
-  padding: 6px 12px;
-  border: 1px solid rgba(242, 234, 222, 0.14);
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid rgba(242, 234, 222, 0.20);
   border-radius: 999px;
-  background: rgba(8, 8, 10, 0.48);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(8, 8, 10, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--ink-muted);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   cursor: pointer;
   white-space: nowrap;
   transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease, transform 0.15s ease;
@@ -161,10 +162,10 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(232, 173, 114, 0.72);
+  color: rgba(242, 186, 128, 0.88);
   margin-bottom: 6px;
 }
 
@@ -184,20 +185,21 @@ body {
 
 .radio-text {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.75;
   letter-spacing: 0.04em;
-  color: rgba(244, 235, 222, 0.78);
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
+  color: rgba(248, 240, 228, 0.90);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.92);
 }
 
 .postcard-stamp {
   position: absolute;
   left: max(20px, calc(env(safe-area-inset-left) + 14px));
   top: max(22px, calc(env(safe-area-inset-top) + 14px));
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: rgba(242, 234, 222, 0.45);
+  font-size: 13px;
+  letter-spacing: 0.10em;
+  color: rgba(245, 238, 228, 0.74);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
   pointer-events: none;
   z-index: 10;
 }
@@ -208,7 +210,7 @@ body {
   left: 50%;
   bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px));
   transform: translateX(-50%);
-  width: min(640px, calc(100% - 24px));
+  width: min(680px, calc(100% - 20px));
   z-index: 12;
   cursor: grab;
   display: flex;
@@ -221,30 +223,32 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 2px;
+  gap: 18px;
+  margin-bottom: 4px;
 }
 
 .sub-notch {
   position: relative;
   border: none;
   background: transparent;
-  padding: 5px 8px;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: rgba(242, 234, 222, 0.42);
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  color: rgba(245, 238, 228, 0.64);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
   cursor: pointer;
   transition: color 0.25s ease;
 }
 
 @media (hover: hover) {
   .sub-notch:hover {
-    color: rgba(242, 234, 222, 0.78);
+    color: rgba(250, 240, 226, 0.92);
   }
 }
 
 .sub-notch[aria-checked='true'] {
-  color: rgba(246, 222, 194, 0.96);
+  color: rgba(255, 236, 212, 0.98);
 }
 
 .sub-notch[aria-checked='true']::after {
@@ -252,26 +256,27 @@ body {
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 3px;
-  height: 3px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   transform: translateX(-50%);
   background: var(--amber);
-  box-shadow: 0 0 6px var(--amber);
+  box-shadow: 0 0 8px var(--amber);
 }
 
 .dial-canvas {
   width: 100%;
-  height: 58px;
+  height: 68px;
   display: block;
   touch-action: none;
 }
 
 .dial-hint {
-  margin-top: 2px;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  color: rgba(242, 234, 222, 0.40);
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: rgba(244, 236, 225, 0.70);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
   text-align: center;
   max-width: 100%;
   overflow: hidden;
@@ -311,23 +316,25 @@ body {
 }
 
 .ignition-ring {
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  border: 1px solid rgba(232, 155, 84, 0.48);
-  box-shadow: 0 0 28px rgba(232, 130, 56, 0.24), inset 0 0 14px rgba(232, 130, 56, 0.14);
+  border: 1.5px solid rgba(232, 155, 84, 0.62);
+  box-shadow: 0 0 28px rgba(232, 130, 56, 0.28), inset 0 0 14px rgba(232, 130, 56, 0.18);
   animation: breatheRing 3s ease-in-out infinite;
 }
 
 @keyframes breatheRing {
-  0%, 100% { transform: scale(0.94); opacity: 0.65; }
+  0%, 100% { transform: scale(0.94); opacity: 0.72; }
   50% { transform: scale(1.06); opacity: 1; }
 }
 
 .ignition-label {
-  font-size: 11px;
-  letter-spacing: 0.26em;
-  color: rgba(242, 234, 222, 0.68);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.20em;
+  color: rgba(248, 240, 228, 0.90);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
 }
 
 /* 全屏拖图暗房遮罩 */
@@ -371,14 +378,16 @@ body {
 }
 
 .band-pill {
-  border: 1px solid rgba(242, 234, 222, 0.14);
-  background: rgba(14, 12, 11, 0.52);
+  border: 1px solid rgba(242, 234, 222, 0.20);
+  background: rgba(14, 12, 11, 0.62);
   backdrop-filter: blur(10px);
-  color: rgba(242, 234, 222, 0.56);
-  padding: 4px 10px;
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(245, 238, 228, 0.78);
+  padding: 6px 13px;
   border-radius: 999px;
-  font-size: 11px;
-  letter-spacing: 0.10em;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   cursor: pointer;
   transition: all 0.22s ease;
 }
@@ -442,16 +451,17 @@ body {
 }
 
 .mixer-title {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: rgba(250, 234, 212, 0.96);
+  letter-spacing: 0.06em;
+  color: rgba(252, 238, 220, 0.98);
 }
 
 .mixer-sub {
-  font-size: 10px;
-  color: rgba(242, 234, 222, 0.48);
-  margin-top: 3px;
+  font-size: 12px;
+  color: rgba(242, 234, 222, 0.66);
+  margin-top: 4px;
+  line-height: 1.45;
 }
 
 .mixer-close {
@@ -476,12 +486,12 @@ body {
 }
 
 .mixer-chip {
-  border: 1px solid rgba(242, 234, 222, 0.16);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(242, 234, 222, 0.72);
-  padding: 4px 9px;
+  border: 1px solid rgba(242, 234, 222, 0.20);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(245, 238, 228, 0.86);
+  padding: 6px 12px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -504,16 +514,18 @@ body {
 }
 
 .mixer-sec-label {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: rgba(242, 234, 222, 0.55);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(245, 238, 228, 0.78);
 }
 
 .mixer-empty {
-  font-size: 11px;
-  color: rgba(242, 234, 222, 0.42);
-  padding: 8px 10px;
-  border: 1px dashed rgba(242, 234, 222, 0.12);
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(242, 234, 222, 0.64);
+  padding: 10px 12px;
+  border: 1px dashed rgba(242, 234, 222, 0.16);
   border-radius: 8px;
 }
 
@@ -538,15 +550,16 @@ body {
 }
 
 .mixer-layer-name {
-  font-size: 12px;
-  color: rgba(250, 234, 212, 0.94);
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(252, 238, 220, 0.96);
 }
 
 .mixer-layer-rm {
   border: none;
   background: transparent;
-  color: rgba(242, 234, 222, 0.45);
-  font-size: 11px;
+  color: rgba(242, 234, 222, 0.68);
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -564,12 +577,12 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
-  color: rgba(242, 234, 222, 0.55);
+  font-size: 13px;
+  color: rgba(242, 234, 222, 0.76);
 }
 
 .mixer-sliders label span {
-  width: 28px;
+  width: 36px;
   flex-shrink: 0;
 }
 
@@ -588,12 +601,12 @@ body {
 
 .mixer-input {
   flex: 1;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(242, 234, 222, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 234, 222, 0.18);
   border-radius: 8px;
-  padding: 5px 9px;
-  color: rgba(245, 236, 224, 0.94);
-  font-size: 11px;
+  padding: 7px 11px;
+  color: rgba(248, 240, 230, 0.96);
+  font-size: 13px;
   outline: none;
 }
 
@@ -618,22 +631,22 @@ body {
 .mixer-recipe-load,
 .mixer-recipe-del {
   border: none;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(242, 234, 222, 0.8);
-  font-size: 11px;
-  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(245, 238, 228, 0.88);
+  font-size: 13px;
+  padding: 5px 10px;
   cursor: pointer;
 }
 
 .mixer-recipe-del {
-  padding: 3px 6px;
-  color: rgba(242, 234, 222, 0.45);
+  padding: 5px 8px;
+  color: rgba(242, 234, 222, 0.64);
 }
 
 .mixer-sound-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   max-height: 240px;
   overflow-y: auto;
   padding-right: 2px;
@@ -642,13 +655,13 @@ body {
 .mixer-sound-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  border: 1px solid rgba(242, 234, 222, 0.12);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(242, 234, 222, 0.76);
-  padding: 5px 9px;
+  gap: 5px;
+  border: 1px solid rgba(242, 234, 222, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(245, 238, 228, 0.88);
+  padding: 7px 12px;
   border-radius: 8px;
-  font-size: 11px;
+  font-size: 13.5px;
   cursor: pointer;
   transition: all 0.18s ease;
 }
@@ -666,11 +679,11 @@ body {
 
 .mixer-badge {
   font-style: normal;
-  font-size: 9px;
-  padding: 1px 4px;
+  font-size: 11px;
+  padding: 1px 5px;
   border-radius: 4px;
-  background: rgba(242, 234, 222, 0.12);
-  color: rgba(242, 234, 222, 0.7);
+  background: rgba(242, 234, 222, 0.16);
+  color: rgba(248, 240, 230, 0.86);
 }
 
 /* =========================================================================
@@ -682,32 +695,32 @@ body {
     left: max(12px, calc(env(safe-area-inset-left) + 8px));
     right: max(12px, calc(env(safe-area-inset-right) + 8px));
     justify-content: flex-end;
-    gap: 6px;
+    gap: 8px;
   }
 
   .micro-pill {
-    min-height: 34px;
-    padding: 6px 11px;
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    min-height: 38px;
+    padding: 7px 13px;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
   }
 
   .postcard-stamp {
     left: max(14px, calc(env(safe-area-inset-left) + 10px));
-    top: max(54px, calc(env(safe-area-inset-top) + 50px));
-    font-size: 10px;
+    top: max(58px, calc(env(safe-area-inset-top) + 54px));
+    font-size: 13px;
   }
 
   .radio-whisper {
     left: 16px;
     right: 16px;
-    bottom: calc(164px + env(safe-area-inset-bottom));
+    bottom: calc(200px + env(safe-area-inset-bottom));
     max-width: none;
   }
 
   .dial-container {
     width: calc(100% - 16px);
-    bottom: max(10px, calc(env(safe-area-inset-bottom) + 6px));
+    bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px));
   }
 
   .band-bar {
@@ -718,9 +731,9 @@ body {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     touch-action: pan-x;
-    gap: 6px;
+    gap: 8px;
     padding: 2px 4px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .band-bar::-webkit-scrollbar {
@@ -729,31 +742,34 @@ body {
 
   .band-pill {
     flex: 0 0 auto;
-    min-height: 32px;
-    padding: 5px 11px;
-    font-size: 11px;
-    letter-spacing: 0.06em;
+    min-height: 38px;
+    padding: 7px 14px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
   }
 
   .sub-notch-bar {
     width: 100%;
-    gap: 8px;
-    margin-bottom: 2px;
+    gap: 10px;
+    margin-bottom: 4px;
   }
 
   .sub-notch {
-    padding: 6px 8px;
-    font-size: 11px;
-    letter-spacing: 0.10em;
+    padding: 7px 10px;
+    font-size: 14px;
+    letter-spacing: 0.06em;
   }
 
   .dial-canvas {
-    height: 62px;
+    height: 76px;
   }
 
   .dial-hint {
-    font-size: 10px;
-    letter-spacing: 0.10em;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    white-space: normal;
+    line-height: 1.4;
+    padding: 0 6px;
   }
 
   /* Native-style Bottom Sheet for Layer Mixer on Mobile */
@@ -763,12 +779,12 @@ body {
     right: 0;
     bottom: 0;
     width: 100%;
-    max-height: 80dvh;
+    max-height: 82dvh;
     border-radius: 18px 18px 0 0;
     border-left: none;
     border-right: none;
     border-bottom: none;
-    padding: 10px 14px max(18px, calc(env(safe-area-inset-bottom) + 12px));
+    padding: 10px 16px max(20px, calc(env(safe-area-inset-bottom) + 12px));
     transform: translateY(100%);
     box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.65);
   }
@@ -779,66 +795,79 @@ body {
 
   .mixer-sheet-handle {
     display: block;
-    width: 38px;
+    width: 40px;
     height: 4px;
     border-radius: 999px;
-    background: rgba(242, 234, 222, 0.24);
+    background: rgba(242, 234, 222, 0.30);
     margin: 2px auto 6px;
     flex-shrink: 0;
   }
 
+  .mixer-title {
+    font-size: 17px;
+  }
+
+  .mixer-sub {
+    font-size: 12.5px;
+  }
+
   .mixer-close {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 26px;
   }
 
   .mixer-chip {
-    min-height: 32px;
-    padding: 6px 11px;
-    font-size: 12px;
+    min-height: 36px;
+    padding: 7px 13px;
+    font-size: 14px;
   }
 
   /* 16px prevents iOS Safari automatic zoom on input focus */
   .mixer-input {
     font-size: 16px;
-    padding: 8px 11px;
-    min-height: 38px;
+    padding: 9px 12px;
+    min-height: 42px;
   }
 
   .mixer-sound-grid {
-    max-height: 34dvh;
+    max-height: 36dvh;
     gap: 8px;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
   }
 
   .mixer-sound-pill {
-    min-height: 36px;
-    padding: 7px 11px;
-    font-size: 12px;
+    min-height: 40px;
+    padding: 8px 13px;
+    font-size: 14px;
+  }
+
+  .mixer-layer-name {
+    font-size: 15px;
   }
 
   .mixer-layer-rm {
-    padding: 4px 8px;
-    font-size: 12px;
+    padding: 5px 10px;
+    font-size: 13.5px;
   }
 
   .mixer-sliders label {
-    font-size: 11px;
-    min-height: 28px;
+    font-size: 13.5px;
+    min-height: 32px;
   }
 
   .ignition-ring {
-    width: 54px;
-    height: 54px;
+    width: 64px;
+    height: 64px;
   }
 
   .ignition-label {
-    font-size: 12px;
+    font-size: 16px;
+    letter-spacing: 0.16em;
   }
 }
 
