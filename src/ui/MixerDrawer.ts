@@ -112,6 +112,7 @@ export class MixerDrawer {
     const activeIds = new Set(s.mixerLayers.map((l) => l.soundId));
 
     this.drawerEl.innerHTML = `
+      <div class="mixer-sheet-handle" aria-hidden="true"></div>
       <div class="mixer-head">
         <div>
           <div class="mixer-title">自由叠音台 · Layer Mixer</div>

@@ -25,8 +25,29 @@ export class AudioEngine {
 
   async ignite(): Promise<void> {
     if (!this.ctx) {
-      const ctx = new AudioContext({ latencyHint: 'interactive' });
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) throw new Error('Web Audio API unavailable');
+
+      const ctx = new AudioCtx({ latencyHint: 'interactive' });
       this.ctx = ctx;
+
+      // Critical for iOS Safari: resume synchronously inside the user gesture before any await
+      if (ctx.state === 'suspended') {
+        void ctx.resume().catch(() => {});
+      }
+
+      // Auto-resume if mobile OS suspends audio after screen lock or app switch
+      const resumeOnReturn = () => {
+        if (this.ctx && this.ctx.state === 'suspended' && store.current.ignited) {
+          void this.ctx.resume().catch(() => {});
+        }
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') resumeOnReturn();
+      });
+      window.addEventListener('pointerdown', resumeOnReturn, { passive: true });
 
       const compressor = ctx.createDynamicsCompressor();
       compressor.threshold.value = -14;
@@ -65,7 +86,7 @@ export class AudioEngine {
     }
 
     if (this.ctx.state === 'suspended') {
-      await this.ctx.resume();
+      await this.ctx.resume().catch(() => {});
     }
   }
 

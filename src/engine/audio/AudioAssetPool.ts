@@ -53,6 +53,14 @@ export class AudioAssetPool {
 
   private detectPreferM4a(): boolean {
     try {
+      const ua = navigator.userAgent || '';
+      const isIOS =
+        /iPad|iPhone|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
+      // Safari / iOS WebKit decodeAudioData reliably decodes AAC (.m4a) faster than Ogg/Opus
+      if (isIOS || isSafari) return true;
+
       const audio = document.createElement('audio');
       const opusSupport = audio.canPlayType('audio/ogg; codecs="opus"') || audio.canPlayType('audio/webm; codecs="opus"');
       const m4aSupport = audio.canPlayType('audio/mp4; codecs="mp4a.40.2"');

@@ -26,13 +26,16 @@ body {
   color: var(--ink);
   font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Serif SC', 'Microsoft YaHei', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
   touch-action: none;
 }
 
 .viewport {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: var(--bg);
 }
@@ -78,33 +81,43 @@ body {
 
 .corner-controls {
   position: absolute;
-  top: 22px;
-  right: 24px;
+  top: max(18px, calc(env(safe-area-inset-top) + 10px));
+  right: max(18px, calc(env(safe-area-inset-right) + 12px));
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   z-index: 12;
 }
 
 .micro-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
+  min-height: 32px;
   padding: 6px 12px;
   border: 1px solid rgba(242, 234, 222, 0.14);
   border-radius: 999px;
-  background: rgba(8, 8, 10, 0.42);
+  background: rgba(8, 8, 10, 0.48);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--ink-muted);
   font-size: 11px;
   letter-spacing: 0.12em;
   cursor: pointer;
-  transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease;
+  white-space: nowrap;
+  transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease, transform 0.15s ease;
 }
 
-.micro-pill:hover {
-  border-color: rgba(242, 234, 222, 0.34);
-  color: var(--ink);
+@media (hover: hover) {
+  .micro-pill:hover {
+    border-color: rgba(242, 234, 222, 0.34);
+    color: var(--ink);
+  }
+}
+
+.micro-pill:active {
+  transform: scale(0.96);
 }
 
 .micro-pill[aria-pressed='true'] {
@@ -180,8 +193,8 @@ body {
 
 .postcard-stamp {
   position: absolute;
-  left: 28px;
-  top: 26px;
+  left: max(20px, calc(env(safe-area-inset-left) + 14px));
+  top: max(22px, calc(env(safe-area-inset-top) + 14px));
   font-size: 11px;
   letter-spacing: 0.14em;
   color: rgba(242, 234, 222, 0.45);
@@ -193,10 +206,9 @@ body {
 .dial-container {
   position: absolute;
   left: 50%;
-  bottom: 24px;
+  bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px));
   transform: translateX(-50%);
-  width: min(640px, 90vw);
-  height: 86px;
+  width: min(640px, calc(100% - 24px));
   z-index: 12;
   cursor: grab;
   display: flex;
@@ -209,35 +221,37 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  margin-bottom: 4px;
+  gap: 16px;
+  margin-bottom: 2px;
 }
 
 .sub-notch {
   position: relative;
   border: none;
   background: transparent;
-  padding: 2px 6px;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  color: rgba(242, 234, 222, 0.36);
+  padding: 5px 8px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(242, 234, 222, 0.42);
   cursor: pointer;
   transition: color 0.25s ease;
 }
 
-.sub-notch:hover {
-  color: rgba(242, 234, 222, 0.72);
+@media (hover: hover) {
+  .sub-notch:hover {
+    color: rgba(242, 234, 222, 0.78);
+  }
 }
 
 .sub-notch[aria-checked='true'] {
-  color: rgba(246, 222, 194, 0.94);
+  color: rgba(246, 222, 194, 0.96);
 }
 
 .sub-notch[aria-checked='true']::after {
   content: '';
   position: absolute;
   left: 50%;
-  bottom: -2px;
+  bottom: 0;
   width: 3px;
   height: 3px;
   border-radius: 50%;
@@ -248,30 +262,26 @@ body {
 
 .dial-canvas {
   width: 100%;
-  height: 60px;
+  height: 58px;
   display: block;
+  touch-action: none;
 }
 
 .dial-hint {
-  position: absolute;
-  left: 50%;
-  bottom: -14px;
-  transform: translateX(-50%);
+  margin-top: 2px;
   font-size: 10px;
-  letter-spacing: 0.20em;
-  color: rgba(242, 234, 222, 0.36);
+  letter-spacing: 0.18em;
+  color: rgba(242, 234, 222, 0.40);
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
   pointer-events: none;
 }
 
 .dial-container:active {
   cursor: grabbing;
-}
-
-.dial-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 /* 初始通电唤醒 */
@@ -387,12 +397,13 @@ body {
 
 .mixer-drawer {
   position: absolute;
-  top: 56px;
-  right: 18px;
-  bottom: 24px;
+  top: max(56px, calc(env(safe-area-inset-top) + 48px));
+  right: max(18px, calc(env(safe-area-inset-right) + 12px));
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
   width: min(390px, calc(100vw - 36px));
-  background: rgba(12, 11, 10, 0.86);
-  backdrop-filter: blur(18px);
+  background: rgba(12, 11, 10, 0.90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(242, 234, 222, 0.14);
   border-radius: 14px;
   padding: 16px;
@@ -402,16 +413,23 @@ body {
   flex-direction: column;
   gap: 12px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   opacity: 0;
   transform: translateX(18px);
   pointer-events: none;
-  transition: opacity 0.28s ease, transform 0.28s ease;
+  transition: opacity 0.28s ease, transform 0.32s var(--hud-ease);
 }
 
 .mixer-drawer.is-open {
   opacity: 1;
   transform: translateX(0);
   pointer-events: auto;
+}
+
+.mixer-sheet-handle {
+  display: none;
 }
 
 .mixer-head {
@@ -558,7 +576,9 @@ body {
 .mixer-sliders input[type='range'] {
   flex: 1;
   accent-color: #e89b54;
-  height: 3px;
+  height: 22px;
+  touch-action: pan-x;
+  cursor: pointer;
 }
 
 .mixer-recipe-bar {
@@ -651,4 +671,187 @@ body {
   border-radius: 4px;
   background: rgba(242, 234, 222, 0.12);
   color: rgba(242, 234, 222, 0.7);
+}
+
+/* =========================================================================
+   Mobile & Touch Responsive Adaptation (<= 640px & short viewports)
+   ========================================================================= */
+@media (max-width: 640px) {
+  .corner-controls {
+    top: max(12px, calc(env(safe-area-inset-top) + 8px));
+    left: max(12px, calc(env(safe-area-inset-left) + 8px));
+    right: max(12px, calc(env(safe-area-inset-right) + 8px));
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .micro-pill {
+    min-height: 34px;
+    padding: 6px 11px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .postcard-stamp {
+    left: max(14px, calc(env(safe-area-inset-left) + 10px));
+    top: max(54px, calc(env(safe-area-inset-top) + 50px));
+    font-size: 10px;
+  }
+
+  .radio-whisper {
+    left: 16px;
+    right: 16px;
+    bottom: calc(164px + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+
+  .dial-container {
+    width: calc(100% - 16px);
+    bottom: max(10px, calc(env(safe-area-inset-bottom) + 6px));
+  }
+
+  .band-bar {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    gap: 6px;
+    padding: 2px 4px;
+    margin-bottom: 6px;
+  }
+
+  .band-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .band-pill {
+    flex: 0 0 auto;
+    min-height: 32px;
+    padding: 5px 11px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .sub-notch-bar {
+    width: 100%;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+
+  .sub-notch {
+    padding: 6px 8px;
+    font-size: 11px;
+    letter-spacing: 0.10em;
+  }
+
+  .dial-canvas {
+    height: 62px;
+  }
+
+  .dial-hint {
+    font-size: 10px;
+    letter-spacing: 0.10em;
+  }
+
+  /* Native-style Bottom Sheet for Layer Mixer on Mobile */
+  .mixer-drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 80dvh;
+    border-radius: 18px 18px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding: 10px 14px max(18px, calc(env(safe-area-inset-bottom) + 12px));
+    transform: translateY(100%);
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.65);
+  }
+
+  .mixer-drawer.is-open {
+    transform: translateY(0);
+  }
+
+  .mixer-sheet-handle {
+    display: block;
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(242, 234, 222, 0.24);
+    margin: 2px auto 6px;
+    flex-shrink: 0;
+  }
+
+  .mixer-close {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .mixer-chip {
+    min-height: 32px;
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+
+  /* 16px prevents iOS Safari automatic zoom on input focus */
+  .mixer-input {
+    font-size: 16px;
+    padding: 8px 11px;
+    min-height: 38px;
+  }
+
+  .mixer-sound-grid {
+    max-height: 34dvh;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  .mixer-sound-pill {
+    min-height: 36px;
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .mixer-layer-rm {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .mixer-sliders label {
+    font-size: 11px;
+    min-height: 28px;
+  }
+
+  .ignition-ring {
+    width: 54px;
+    height: 54px;
+  }
+
+  .ignition-label {
+    font-size: 12px;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .dial-container {
+    bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .dial-canvas {
+    height: 46px;
+  }
+
+  .band-bar {
+    margin-bottom: 3px;
+  }
 }

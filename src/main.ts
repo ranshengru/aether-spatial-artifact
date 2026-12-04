@@ -37,6 +37,7 @@ const photoInput = document.getElementById('photo-input') as HTMLInputElement;
 const renderer = new OpticalRenderer(glCanvas);
 const audio = new AudioEngine();
 
+const isCoarsePointer = window.matchMedia?.('(pointer: coarse)').matches ?? false;
 let idleTimer: number | null = null;
 let mixer: MixerDrawer;
 
@@ -47,24 +48,30 @@ function wakeHud(): void {
     if (store.current.ignited && !mixer?.isOpen()) {
       viewportEl.classList.add('is-idle');
     }
-  }, 3000);
+  }, isCoarsePointer ? 4800 : 3000);
 }
 
 function renderBandBar(): void {
   const activeBand = store.current.band;
   bandBar.innerHTML = '';
+  let activeBtn: HTMLButtonElement | null = null;
   for (const b of BAND_CATALOG) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'band-pill';
     btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', String(b.id === activeBand));
+    const isActive = b.id === activeBand;
+    btn.setAttribute('aria-selected', String(isActive));
     btn.title = b.desc;
     btn.textContent = b.shortLabel;
     btn.addEventListener('click', () => {
       switchBand(b.id);
     });
+    if (isActive) activeBtn = btn;
     bandBar.appendChild(btn);
+  }
+  if (activeBtn && window.innerWidth <= 640) {
+    activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }
 }
 
@@ -241,6 +248,13 @@ let stokeCooldown = 0;
 let touchCooldown = 0;
 
 glCanvas.addEventListener('pointerdown', (e) => {
+  // Tapping outside the open mixer drawer closes it cleanly (especially on mobile bottom sheet)
+  if (mixer?.isOpen()) {
+    void mixer.toggle(false);
+    wakeHud();
+    return;
+  }
+
   canvasDragging = true;
   lastX = e.clientX;
   lastY = e.clientY;
@@ -337,10 +351,15 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-window.addEventListener('resize', () => {
+const handleViewportResize = () => {
   renderer.resize();
   dial.resize();
+};
+window.addEventListener('resize', handleViewportResize);
+window.addEventListener('orientationchange', () => {
+  window.setTimeout(handleViewportResize, 120);
 });
+window.visualViewport?.addEventListener('resize', handleViewportResize);
 
 // 60fps 主循环
 let prevTime = performance.now();

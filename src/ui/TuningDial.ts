@@ -6,7 +6,9 @@ export class TuningDial {
   private ctx: CanvasRenderingContext2D;
   private spring = new SpringDamper(0, 155, 21);
   private dragging = false;
+  private startPointerX = 0;
   private lastPointerX = 0;
+  private dragMoved = 0;
   private lastTickIndex = 0;
   private lastStation: SceneId = 'campfire';
   private stationTimer: number | null = null;
@@ -29,11 +31,16 @@ export class TuningDial {
     return Math.max(0, getBandScenes(store.current.band).length - 1);
   }
 
+  private getUnitCssPx(): number {
+    const cssW = this.canvas.clientWidth || window.innerWidth || 580;
+    return clamp(cssW * 0.27, 88, 128);
+  }
+
   resize(): void {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = this.canvas.getBoundingClientRect();
     const w = Math.max(1, Math.floor((rect.width || 580) * dpr));
-    const h = Math.max(1, Math.floor((rect.height || 64) * dpr));
+    const h = Math.max(1, Math.floor((rect.height || 58) * dpr));
     if (this.canvas.width !== w || this.canvas.height !== h) {
       this.canvas.width = w;
       this.canvas.height = h;
@@ -97,7 +104,9 @@ export class TuningDial {
   private bindEvents(): void {
     this.canvas.addEventListener('pointerdown', (e) => {
       this.dragging = true;
+      this.startPointerX = e.clientX;
       this.lastPointerX = e.clientX;
+      this.dragMoved = 0;
       this.canvas.setPointerCapture(e.pointerId);
       this.onActivity();
     });
@@ -106,15 +115,27 @@ export class TuningDial {
       if (!this.dragging) return;
       const dx = e.clientX - this.lastPointerX;
       this.lastPointerX = e.clientX;
-      const delta = -dx / 150;
+      this.dragMoved += Math.abs(dx);
+      const delta = -dx / this.getUnitCssPx();
       this.spring.target = clamp(this.spring.target + delta, 0, this.getMaxPos());
-      this.spring.impulse(delta * 16);
+      this.spring.impulse(delta * 14);
       this.onActivity();
     });
 
-    const endDrag = () => {
+    const endDrag = (e: PointerEvent) => {
       if (!this.dragging) return;
       this.dragging = false;
+      if (this.dragMoved < 8) {
+        // Short tap on a station label: snap directly to the tapped station
+        const rect = this.canvas.getBoundingClientRect();
+        const tapOffset = this.startPointerX - (rect.left + rect.width * 0.5);
+        const tappedPos = Math.round(
+          clamp(this.spring.value + tapOffset / this.getUnitCssPx(), 0, this.getMaxPos())
+        );
+        this.spring.target = tappedPos;
+        this.onActivity();
+        if (e.type === 'pointerup') return;
+      }
       this.spring.target = Math.round(clamp(this.spring.target, 0, this.getMaxPos()));
     };
 
@@ -157,8 +178,8 @@ export class TuningDial {
     ctx.clearRect(0, 0, w, h);
 
     const centerX = w * 0.5;
-    const baseY = h * 0.62;
-    const unitPx = 128 * dpr;
+    const baseY = h * 0.64;
+    const unitPx = this.getUnitCssPx() * dpr;
 
     ctx.strokeStyle = 'rgba(242, 234, 222, 0.14)';
     ctx.lineWidth = Math.max(1, dpr * 0.75);
@@ -188,7 +209,8 @@ export class TuningDial {
       ctx.stroke();
     }
 
-    ctx.font = `${Math.round(10 * dpr)}px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif`;
+    const labelPx = (this.canvas.clientWidth || 580) <= 480 ? 11 : 10.5;
+    ctx.font = `${Math.round(labelPx * dpr)}px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif`;
     ctx.textAlign = 'center';
     for (const st of bandScenes) {
       const x = centerX + (st.pos - pos) * unitPx;
