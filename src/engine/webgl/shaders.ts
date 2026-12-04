@@ -106,6 +106,32 @@ vec3 sampleBlur5(sampler2D tex, vec2 uv, float radius) {
   return c;
 }
 
+vec3 sampleDarkroomAdaptive(sampler2D tex, vec2 uv, vec2 shift, float texAspect) {
+  float screenAspect = uResolution.x / max(uResolution.y, 1.0);
+  vec2 covUv = clamp(coverUv(uv, texAspect) + shift, 0.002, 0.998);
+  vec3 covCol = texture(tex, covUv).rgb;
+
+  // Scheme A: Landscape image on Portrait screen -> full-bleed darkroom bokeh + soft-feathered wide frame
+  if (screenAspect < 0.85 && texAspect > 1.2) {
+    vec3 ambient = sampleBlur5(tex, covUv, 0.038) * 0.44;
+    vec2 boxUv = uv;
+    // Slightly above vertical center to sit cleanly between top pills and bottom dial
+    float frameCenterY = 0.55;
+    float frameW = 0.94;
+    float frameH = (frameW * screenAspect) / texAspect;
+    vec2 fUv = vec2(
+      (boxUv.x - 0.5) / frameW + 0.5,
+      (boxUv.y - frameCenterY) / max(0.22, frameH) + 0.5
+    );
+    vec2 edgeX = smoothstep(0.0, 0.08, fUv) * smoothstep(1.0, 0.92, fUv);
+    vec2 edgeY = smoothstep(0.0, 0.14, fUv) * smoothstep(1.0, 0.86, fUv);
+    float mask = edgeX.x * edgeY.y;
+    vec3 sharp = texture(tex, clamp(fUv + shift * 0.75, 0.002, 0.998)).rgb;
+    return mix(ambient, sharp, mask);
+  }
+  return covCol;
+}
+
 vec3 applyWardFilament(vec3 col, vec2 uv, vec3 tint) {
   if (uWardPulse > 0.01) {
     float edgeDist = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y));
@@ -134,7 +160,7 @@ ${COMMON_GLSL}
 void main() {
   vec2 aspect = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
   vec2 uv = vUv;
-  vec2 plateUv = coverUv(uv, 16.0 / 9.0);
+  vec2 plateUv = coverUv(uv, max(0.35, uPhotoAspect));
 
   vec2 bgShift = uParallax * vec2(-0.018, -0.011);
   vec2 fgShift = uParallax * vec2(-0.14, -0.085);
@@ -257,7 +283,7 @@ vec3 rainDrops(vec2 uv, float scale, float t) {
 void main() {
   vec2 aspect = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
   vec2 uv = vUv;
-  vec2 plateUv = coverUv(uv, 16.0 / 9.0);
+  vec2 plateUv = coverUv(uv, max(0.35, uPhotoAspect));
 
   // 雨势等级 0=小雨, 1=中雨, 2=大雨, 3=雷阵雨
   float tier = clamp(uSubLevel / 3.0, 0.0, 1.0);
@@ -329,7 +355,7 @@ ${COMMON_GLSL}
 void main() {
   vec2 aspect = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
   vec2 uv = vUv;
-  vec2 plateUv = coverUv(uv, 16.0 / 9.0);
+  vec2 plateUv = coverUv(uv, max(0.35, uPhotoAspect));
   float tier = clamp(uSubLevel / 3.0, 0.0, 1.0);
 
   vec2 bgShift = uParallax * vec2(-0.020, -0.012);
@@ -382,7 +408,7 @@ ${COMMON_GLSL}
 
 void main() {
   vec2 uv = vUv;
-  vec2 plateUv = coverUv(uv, 16.0 / 9.0);
+  vec2 plateUv = coverUv(uv, max(0.35, uPhotoAspect));
   float tier = clamp(uSubLevel / 3.0, 0.0, 1.0);
 
   vec2 bgShift = uParallax * vec2(-0.020, -0.012);
@@ -454,13 +480,14 @@ void main() {
     rippleOffset += normalize(td + 0.0001) * tRing * 0.008;
   }
 
-  vec2 sampleUv = clamp(driftUv + depthParallax * vec2(-1.0, 0.7) + rippleOffset, 0.002, 0.998);
-  vec3 currCol = uHasPhoto > 0.5 ? texture(uPhotoTex, sampleUv).rgb : baseSample;
+  vec2 shift = (driftUv - plateUv) + depthParallax * vec2(-1.0, 0.7) + rippleOffset;
+  vec2 sampleUv = clamp(plateUv + shift, 0.002, 0.998);
+  vec3 currCol = uHasPhoto > 0.5 ? sampleDarkroomAdaptive(uPhotoTex, uv, shift, texAspect) : baseSample;
 
   // 双纹理平滑光学叠化 (Crossfade + 极克制暗房曝光呼吸)
   vec3 col = currCol;
   if (uHasPrev > 0.5 && uSceneMix < 0.999) {
-    vec3 prevCol = texture(uPrevTex, sampleUv).rgb;
+    vec3 prevCol = sampleDarkroomAdaptive(uPrevTex, uv, shift, texAspect);
     float mixT = smoothstep(0.0, 1.0, uSceneMix);
     float dip = 1.0 - 0.14 * sin(mixT * 3.14159);
     col = mix(prevCol, currCol, mixT) * dip;

@@ -37,7 +37,13 @@ export class OpticalRenderer {
   private hasWindTex = false;
   private hasSeaTex = false;
   private hasPhoto = false;
+  private hasUserPhoto = false;
+  private campfireAspect = 16 / 9;
+  private rainAspect = 16 / 9;
+  private windAspect = 16 / 9;
+  private seaAspect = 16 / 9;
   private photoAspect = 16 / 9;
+  private loadedBasePortrait: boolean | null = null;
 
   // Per-scene lazy-loaded high-atmosphere plates + smooth optical crossfade
   private plateCache = new Map<string, PlateTexEntry>();
@@ -87,7 +93,19 @@ export class OpticalRenderer {
     };
 
     this.resize();
-    void this.preloadScenePlates();
+    void this.preloadScenePlates(this.isPortrait());
+  }
+
+  private isPortrait(): boolean {
+    return this.canvas.width / Math.max(1, this.canvas.height) < 0.85;
+  }
+
+  private resolvePlateUrl(url: string, portrait: boolean): string {
+    if (!portrait) return url;
+    if (url.startsWith('/scenes/') && !url.startsWith('/scenes/portrait/')) {
+      return url.replace('/scenes/', '/scenes/portrait/');
+    }
+    return url;
   }
 
   triggerStokeBurst(strength = 1): void {
@@ -107,6 +125,7 @@ export class OpticalRenderer {
   setPhotoImage(img: HTMLImageElement): void {
     this.uploadImageToTexture(this.photoTex, img);
     this.hasPhoto = true;
+    this.hasUserPhoto = true;
     this.photoAspect = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 16 / 9;
     this.develop = 0;
   }
@@ -122,6 +141,10 @@ export class OpticalRenderer {
       this.canvas.height = height;
     }
     this.gl.viewport(0, 0, width, height);
+    const portraitNow = this.isPortrait();
+    if (this.loadedBasePortrait !== null && this.loadedBasePortrait !== portraitNow) {
+      void this.preloadScenePlates(portraitNow);
+    }
   }
 
   render(state: Readonly<ArtifactState>, dt: number): void {
@@ -139,21 +162,23 @@ export class OpticalRenderer {
     this.touchPulse = dampValue(this.touchPulse, 0, 2.6, dt);
 
     const spec = getSceneSpec(state.scene);
+    const portrait = this.isPortrait();
     const useCustomPlate = Boolean(spec.plateUrl) && state.scene !== 'photo';
+    const targetPlateUrl = useCustomPlate && spec.plateUrl ? this.resolvePlateUrl(spec.plateUrl, portrait) : null;
 
-    if (useCustomPlate && spec.plateUrl) {
-      this.ensurePlateLoaded(spec.plateUrl);
-      if (this.activePlateUrl !== spec.plateUrl) {
+    if (targetPlateUrl && spec.plateUrl) {
+      this.ensurePlateLoaded(targetPlateUrl, spec.plateUrl);
+      if (this.activePlateUrl !== targetPlateUrl) {
         const prevEntry = this.activePlateUrl ? this.plateCache.get(this.activePlateUrl) : undefined;
         if (prevEntry) {
           this.prevPlateTex = prevEntry.tex;
           this.sceneMix = 0.0;
         }
-        this.activePlateUrl = spec.plateUrl;
+        this.activePlateUrl = targetPlateUrl;
       }
     }
 
-    const customEntry = useCustomPlate && spec.plateUrl ? this.plateCache.get(spec.plateUrl) : undefined;
+    const customEntry = targetPlateUrl ? this.plateCache.get(targetPlateUrl) : undefined;
     const visualTemplate: VisualTemplateId = customEntry ? 'photo' : spec.visualTemplate;
     const bundle = this.programs[visualTemplate];
     gl.useProgram(bundle.program);
@@ -187,6 +212,13 @@ export class OpticalRenderer {
     this.bindTex(3, this.seaTex, u.uSeaTex, u.uHasSeaTex, this.hasSeaTex);
 
     // Bind active plate (either user photo or lazy-loaded scene plate) to TEXTURE4
+    const baseTemplateAspect: Record<VisualTemplateId, number> = {
+      campfire: this.campfireAspect,
+      rain: this.rainAspect,
+      wind: this.windAspect,
+      sea: this.seaAspect,
+      photo: this.photoAspect,
+    };
     gl.activeTexture(gl.TEXTURE4);
     if (customEntry) {
       gl.bindTexture(gl.TEXTURE_2D, customEntry.tex);
@@ -197,7 +229,7 @@ export class OpticalRenderer {
       gl.bindTexture(gl.TEXTURE_2D, this.photoTex);
       gl.uniform1i(u.uPhotoTex, 4);
       gl.uniform1f(u.uHasPhoto, this.hasPhoto ? 1 : 0);
-      gl.uniform1f(u.uPhotoAspect, this.photoAspect);
+      gl.uniform1f(u.uPhotoAspect, baseTemplateAspect[visualTemplate]);
     }
 
     // Bind previous plate to TEXTURE5 for optical crossfade
@@ -217,20 +249,22 @@ export class OpticalRenderer {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  private ensurePlateLoaded(url: string): void {
+  private ensurePlateLoaded(url: string, fallbackUrl?: string): void {
     if (this.plateCache.has(url) || this.loadingPlates.has(url)) return;
     this.loadingPlates.add(url);
-    void this.loadImage(url).then((img) => {
-      this.loadingPlates.delete(url);
-      if (!img) return;
-      const tex = this.createDefaultTexture();
-      this.uploadImageToTexture(tex, img);
-      const aspect = img.naturalWidth / Math.max(1, img.naturalHeight);
-      this.plateCache.set(url, { tex, aspect });
-      if (this.activePlateUrl === url) {
-        this.sceneMix = 0.0;
-      }
-    });
+    void this.loadImage(url)
+      .then((img) => img ?? (fallbackUrl && fallbackUrl !== url ? this.loadImage(fallbackUrl) : null))
+      .then((img) => {
+        this.loadingPlates.delete(url);
+        if (!img) return;
+        const tex = this.createDefaultTexture();
+        this.uploadImageToTexture(tex, img);
+        const aspect = img.naturalWidth / Math.max(1, img.naturalHeight);
+        this.plateCache.set(url, { tex, aspect });
+        if (this.activePlateUrl === url) {
+          this.sceneMix = 0.0;
+        }
+      });
   }
 
   private bindTex(
@@ -247,30 +281,40 @@ export class OpticalRenderer {
     gl.uniform1f(hasLoc, ready ? 1 : 0);
   }
 
-  private async preloadScenePlates(): Promise<void> {
+  private async preloadScenePlates(portrait: boolean): Promise<void> {
+    this.loadedBasePortrait = portrait;
+    const loadOrient = async (base: string) => {
+      const target = this.resolvePlateUrl(base, portrait);
+      const img = await this.loadImage(target);
+      return img ?? (target !== base ? this.loadImage(base) : null);
+    };
     await Promise.all([
-      this.loadImage('/scenes/campfire_plate.jpg').then((img) => {
+      loadOrient('/scenes/campfire_plate.jpg').then((img) => {
         if (!img) return;
         this.uploadImageToTexture(this.campfireTex, img);
+        this.campfireAspect = img.naturalWidth / Math.max(1, img.naturalHeight);
         this.hasCampfireTex = true;
       }),
-      this.loadImage('/scenes/rain_plate.jpg').then((img) => {
+      loadOrient('/scenes/rain_plate.jpg').then((img) => {
         if (!img) return;
         this.uploadImageToTexture(this.rainTex, img);
+        this.rainAspect = img.naturalWidth / Math.max(1, img.naturalHeight);
         this.hasRainTex = true;
       }),
-      this.loadImage('/scenes/wind_snow_plate.jpg').then((img) => {
+      loadOrient('/scenes/wind_snow_plate.jpg').then((img) => {
         if (!img) return;
         this.uploadImageToTexture(this.windTex, img);
+        this.windAspect = img.naturalWidth / Math.max(1, img.naturalHeight);
         this.hasWindTex = true;
       }),
-      this.loadImage('/scenes/sea_plate.jpg').then((img) => {
+      loadOrient('/scenes/sea_plate.jpg').then((img) => {
         if (!img) return;
         this.uploadImageToTexture(this.seaTex, img);
+        this.seaAspect = img.naturalWidth / Math.max(1, img.naturalHeight);
         this.hasSeaTex = true;
       }),
-      this.loadImage('/scenes/postcard_default.jpg').then((img) => {
-        if (!img || this.hasPhoto) return;
+      loadOrient('/scenes/postcard_default.jpg').then((img) => {
+        if (!img || this.hasUserPhoto) return;
         this.uploadImageToTexture(this.photoTex, img);
         this.hasPhoto = true;
         this.photoAspect = img.naturalWidth / Math.max(1, img.naturalHeight);
