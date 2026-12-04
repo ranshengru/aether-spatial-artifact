@@ -45,6 +45,7 @@ export class MixerDrawer {
     this.open = force !== undefined ? force : !this.open;
     this.drawerEl.classList.toggle('is-open', this.open);
     this.toggleBtn.setAttribute('aria-pressed', String(this.open));
+    document.getElementById('viewport')?.classList.toggle('mixer-open', this.open);
 
     if (this.open) {
       if (this.catalog.length === 0) {
@@ -188,7 +189,7 @@ export class MixerDrawer {
             (c) => `<button type="button" class="mixer-chip ${this.activeCat === c.id ? 'is-active' : ''}" data-cat="${c.id}">${c.label}</button>`
           ).join('')}
         </div>
-        <input type="search" class="mixer-input mixer-search" id="sound-search-input" placeholder="搜索声音（如：颂钵、采耳、敲击、猫、雨、键盘…）" value="${this.searchQuery}" />
+        <input type="search" class="mixer-input mixer-search" id="sound-search-input" placeholder="搜索声音：颂钵、采耳、雨、猫…" value="${this.searchQuery}" />
         <div class="mixer-sound-grid">
           ${filtered
             .map((item) => {

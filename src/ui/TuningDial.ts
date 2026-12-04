@@ -33,7 +33,7 @@ export class TuningDial {
 
   private getUnitCssPx(): number {
     const cssW = this.canvas.clientWidth || window.innerWidth || 580;
-    return clamp(cssW * 0.31, 108, 146);
+    return clamp(cssW * 0.33, 118, 158);
   }
 
   resize(): void {
@@ -210,21 +210,25 @@ export class TuningDial {
     }
 
     const isNarrow = (this.canvas.clientWidth || 580) <= 520;
-    const activeLabelPx = isNarrow ? 15 : 14;
-    const idleLabelPx = isNarrow ? 13.5 : 13;
+    const activeLabelPx = isNarrow ? 16 : 16;
+    const idleLabelPx = isNarrow ? 14 : 14;
     ctx.textAlign = 'center';
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+    ctx.shadowBlur = 8 * dpr;
     for (const st of bandScenes) {
       const x = centerX + (st.pos - pos) * unitPx;
       if (x < w * 0.05 || x > w * 0.95) continue;
       const dist = Math.abs(st.pos - pos);
       const isCurrent = dist < 0.28;
-      const active = clamp(1 - dist * 1.1, 0.48, 1);
-      ctx.font = `${isCurrent ? 600 : 400} ${Math.round((isCurrent ? activeLabelPx : idleLabelPx) * dpr)}px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif`;
+      const active = clamp(1 - dist * 1.0, 0.56, 1);
+      ctx.font = `${isCurrent ? 600 : 500} ${Math.round((isCurrent ? activeLabelPx : idleLabelPx) * dpr)}px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif`;
       ctx.fillStyle = isCurrent
-        ? `rgba(255, 242, 224, ${0.98 * active})`
-        : `rgba(244, 236, 226, ${0.72 * active})`;
-      ctx.fillText(st.dialLabel, x, baseY - 19 * dpr);
+        ? `rgba(255, 246, 232, ${0.99 * active})`
+        : `rgba(246, 240, 232, ${0.82 * active})`;
+      ctx.fillText(st.dialLabel, x, baseY - 20 * dpr);
     }
+    ctx.restore();
 
     ctx.strokeStyle = 'rgba(232, 138, 66, 0.95)';
     ctx.lineWidth = Math.max(1.2, 1.4 * dpr);
