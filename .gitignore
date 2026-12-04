@@ -1,0 +1,16 @@
+# Dependencies & Build
+node_modules/
+dist/
+.wrangler/
+
+# Raw / reference audio (kept local only)
+raw_audio/
+
+# Logs & Environment
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

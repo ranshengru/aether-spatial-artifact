@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>炉边调频 · AETHER</title>
+  </head>
+  <body>
+    <main id="viewport" class="viewport">
+      <canvas id="gl-canvas" class="gl-canvas"></canvas>
+
+      <!-- 极微弱的声学结界边缘声丝 -->
+      <div id="ward-filament" class="ward-filament" aria-hidden="true"></div>
+
+      <!-- 角落极克制的控制微点：叠音台、声学结界 & 照片导入 -->
+      <div id="corner-controls" class="corner-controls hud-fadeable">
+        <button id="mixer-btn" class="micro-pill" type="button" aria-pressed="false" title="打开自由叠音台：122 声源自由混音与配方保存">
+          <span class="micro-label">叠音台</span>
+        </button>
+        <button id="ward-btn" class="micro-pill" type="button" aria-pressed="false" title="声学结界：吸纳并柔化现场环境杂音">
+          <span class="micro-dot"></span>
+          <span class="micro-label">声学结界</span>
+        </button>
+        <label class="micro-pill photo-picker" title="拖入或选择一张照片，调频成一座声景房间">
+          <input id="photo-input" type="file" accept="image/*" hidden />
+          <span class="micro-label">万物调频</span>
+        </label>
+      </div>
+
+      <!-- 自由叠音台抽屉 -->
+      <aside id="mixer-drawer" class="mixer-drawer" aria-label="自由叠音台"></aside>
+
+      <!-- 左后方电子管收音机正在播报时的极微弱台标与独白耳语 -->
+      <aside id="radio-whisper" class="radio-whisper" aria-live="polite">
+        <div class="radio-meta">
+          <span class="tube-glow"></span>
+          <span id="radio-freq">92.4 MHz · 深夜电波</span>
+        </div>
+        <p id="radio-text" class="radio-text"></p>
+      </aside>
+
+      <!-- 极简明信片角落落款（仅在拖入照片后静默定格显示，3秒随刻度渐隐，悬停再现） -->
+      <div id="postcard-stamp" class="postcard-stamp hud-fadeable">
+        <span id="postcard-meta"></span>
+      </div>
+
+      <!-- 底部精密阻尼调频刻度尺 + 五大波段切换 + 四档光圈微调 -->
+      <div id="dial-container" class="dial-container hud-fadeable">
+        <div id="band-bar" class="band-bar" role="tablist" aria-label="五大声景波段"></div>
+        <div id="sub-notch-bar" class="sub-notch-bar" role="radiogroup" aria-label="场景精细档位"></div>
+        <canvas id="dial-canvas" class="dial-canvas"></canvas>
+        <div id="dial-hint" class="dial-hint">拨过火堆添柴 · 切换火候</div>
+      </div>
+
+      <!-- 首次通电：无网页感的极简光学唤醒层 -->
+      <div id="ignition-veil" class="ignition-veil" role="button" tabindex="0" aria-label="轻触点亮炉火">
+        <div class="ignition-core">
+          <span class="ignition-ring"></span>
+          <span class="ignition-label">轻触 · 通电调频</span>
+        </div>
+      </div>
+
+      <!-- 拖图悬停提示 -->
+      <div id="drop-veil" class="drop-veil" aria-hidden="true">
+        <div class="drop-frame">松开 · 将此刻显影为一座声景房间</div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

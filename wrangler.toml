@@ -1,0 +1,3 @@
+name = "aether-spatial-artifact"
+compatibility_date = "2025-03-01"
+pages_build_output_dir = "dist"

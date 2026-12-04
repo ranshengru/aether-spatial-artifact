@@ -1,0 +1,212 @@
+import { clamp, SpringDamper } from '../core/physics';
+import { getBandScenes, type BandId, type SceneId } from '../core/scenes';
+import { store } from '../core/state';
+
+export class TuningDial {
+  private ctx: CanvasRenderingContext2D;
+  private spring = new SpringDamper(0, 155, 21);
+  private dragging = false;
+  private lastPointerX = 0;
+  private lastTickIndex = 0;
+  private lastStation: SceneId = 'campfire';
+  private stationTimer: number | null = null;
+
+  constructor(
+    private canvas: HTMLCanvasElement,
+    private onTick: (velocity: number) => void,
+    private onActivity: () => void,
+    private onStationSettled: (scene: SceneId) => void
+  ) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('2D context unavailable for dial');
+    this.ctx = ctx;
+
+    this.resize();
+    this.bindEvents();
+  }
+
+  private getMaxPos(): number {
+    return Math.max(0, getBandScenes(store.current.band).length - 1);
+  }
+
+  resize(): void {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = this.canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.floor((rect.width || 580) * dpr));
+    const h = Math.max(1, Math.floor((rect.height || 64) * dpr));
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+  }
+
+  setBand(band: BandId, targetPos = 0): void {
+    const scenes = getBandScenes(band);
+    const clampedPos = clamp(targetPos, 0, Math.max(0, scenes.length - 1));
+    const targetScene = scenes[Math.round(clampedPos)] ?? scenes[0];
+    this.spring.value = clampedPos;
+    this.spring.target = clampedPos;
+    this.spring.velocity = 0;
+    this.lastStation = targetScene.id;
+    store.patch({ band, scene: targetScene.id, dialPosition: clampedPos });
+    this.onActivity();
+  }
+
+  snapTo(pos: number): void {
+    this.spring.target = clamp(pos, 0, this.getMaxPos());
+    this.onActivity();
+  }
+
+  step(dt: number): void {
+    const maxPos = this.getMaxPos();
+    const val = clamp(this.spring.step(dt), 0, maxPos);
+    if (val !== this.spring.value) {
+      this.spring.value = val;
+      this.spring.velocity *= -0.2;
+    }
+
+    const tickStep = 0.05;
+    const tickIdx = Math.round(val / tickStep);
+    if (tickIdx !== this.lastTickIndex) {
+      this.lastTickIndex = tickIdx;
+      const speedNorm = clamp(Math.abs(this.spring.velocity) * 0.35 + 0.35, 0.25, 1.0);
+      this.onTick(speedNorm);
+    }
+
+    const bandScenes = getBandScenes(store.current.band);
+    const nearest = bandScenes.reduce((best, cur) =>
+      Math.abs(cur.pos - val) < Math.abs(best.pos - val) ? cur : best
+    );
+
+    if (nearest.id !== store.current.scene) {
+      store.patch({ scene: nearest.id, dialPosition: val });
+      if (this.stationTimer !== null) window.clearTimeout(this.stationTimer);
+      this.stationTimer = window.setTimeout(() => {
+        if (store.current.scene !== this.lastStation) {
+          this.lastStation = store.current.scene;
+          this.onStationSettled(this.lastStation);
+        }
+      }, 420);
+    } else {
+      store.patch({ dialPosition: val });
+    }
+
+    this.draw(val);
+  }
+
+  private bindEvents(): void {
+    this.canvas.addEventListener('pointerdown', (e) => {
+      this.dragging = true;
+      this.lastPointerX = e.clientX;
+      this.canvas.setPointerCapture(e.pointerId);
+      this.onActivity();
+    });
+
+    this.canvas.addEventListener('pointermove', (e) => {
+      if (!this.dragging) return;
+      const dx = e.clientX - this.lastPointerX;
+      this.lastPointerX = e.clientX;
+      const delta = -dx / 150;
+      this.spring.target = clamp(this.spring.target + delta, 0, this.getMaxPos());
+      this.spring.impulse(delta * 16);
+      this.onActivity();
+    });
+
+    const endDrag = () => {
+      if (!this.dragging) return;
+      this.dragging = false;
+      this.spring.target = Math.round(clamp(this.spring.target, 0, this.getMaxPos()));
+    };
+
+    this.canvas.addEventListener('pointerup', endDrag);
+    this.canvas.addEventListener('pointercancel', endDrag);
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        // Ignore wheel scrolling inside the Mixer Drawer
+        if ((e.target as HTMLElement | null)?.closest('#mixer-drawer')) return;
+
+        const maxPos = this.getMaxPos();
+        const delta = Math.sign(e.deltaY) * Math.min(Math.abs(e.deltaY), 80) * 0.0028;
+        this.spring.target = clamp(this.spring.target + delta, 0, maxPos);
+        this.spring.impulse(delta * 12);
+        this.onActivity();
+
+        if (this.stationTimer !== null) window.clearTimeout(this.stationTimer);
+        this.stationTimer = window.setTimeout(() => {
+          this.spring.target = Math.round(clamp(this.spring.target, 0, this.getMaxPos()));
+          if (store.current.scene !== this.lastStation) {
+            this.lastStation = store.current.scene;
+            this.onStationSettled(this.lastStation);
+          }
+        }, 380);
+      },
+      { passive: true }
+    );
+  }
+
+  private draw(pos: number): void {
+    const ctx = this.ctx;
+    const w = this.canvas.width;
+    const h = this.canvas.height;
+    const dpr = w / Math.max(1, this.canvas.clientWidth || 580);
+    const bandScenes = getBandScenes(store.current.band);
+    const maxPos = Math.max(0, bandScenes.length - 1);
+
+    ctx.clearRect(0, 0, w, h);
+
+    const centerX = w * 0.5;
+    const baseY = h * 0.62;
+    const unitPx = 128 * dpr;
+
+    ctx.strokeStyle = 'rgba(242, 234, 222, 0.14)';
+    ctx.lineWidth = Math.max(1, dpr * 0.75);
+    ctx.beginPath();
+    ctx.moveTo(w * 0.06, baseY);
+    ctx.lineTo(w * 0.94, baseY);
+    ctx.stroke();
+
+    for (let i = 0; i <= maxPos * 20; i++) {
+      const tickVal = i * 0.05;
+      const x = centerX + (tickVal - pos) * unitPx;
+      if (x < w * 0.04 || x > w * 0.96) continue;
+
+      const edgeFade = Math.max(0, 1 - Math.pow(Math.abs(x - centerX) / (w * 0.47), 2));
+      const isMajor = i % 20 === 0;
+      const isMid = i % 5 === 0;
+      const tickH = (isMajor ? 14 : isMid ? 8 : 4.5) * dpr;
+
+      ctx.strokeStyle = isMajor
+        ? `rgba(232, 155, 84, ${0.85 * edgeFade})`
+        : `rgba(242, 234, 222, ${(isMid ? 0.36 : 0.18) * edgeFade})`;
+      ctx.lineWidth = Math.max(1, dpr * (isMajor ? 1.3 : 0.8));
+
+      ctx.beginPath();
+      ctx.moveTo(x, baseY - tickH * 0.5);
+      ctx.lineTo(x, baseY + tickH * 0.5);
+      ctx.stroke();
+    }
+
+    ctx.font = `${Math.round(10 * dpr)}px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    for (const st of bandScenes) {
+      const x = centerX + (st.pos - pos) * unitPx;
+      if (x < w * 0.06 || x > w * 0.94) continue;
+      const dist = Math.abs(st.pos - pos);
+      const active = clamp(1 - dist * 1.25, 0.28, 1);
+      ctx.fillStyle =
+        dist < 0.25
+          ? `rgba(245, 226, 200, ${0.92 * active})`
+          : `rgba(242, 234, 222, ${0.42 * active})`;
+      ctx.fillText(st.dialLabel, x, baseY - 16 * dpr);
+    }
+
+    ctx.strokeStyle = 'rgba(232, 138, 66, 0.95)';
+    ctx.lineWidth = Math.max(1.2, 1.4 * dpr);
+    ctx.beginPath();
+    ctx.moveTo(centerX, baseY - 12 * dpr);
+    ctx.lineTo(centerX, baseY + 12 * dpr);
+    ctx.stroke();
+  }
+}

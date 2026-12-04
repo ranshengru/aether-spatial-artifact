@@ -1,0 +1,1599 @@
+{
+  "version": 1,
+  "count": 119,
+  "bedsCount": 83,
+  "eventsCount": 4,
+  "synthsCount": 32,
+  "sounds": [
+    {
+      "id": "l_bronze_gravity",
+      "name": "深空青铜冥想",
+      "type": "bed",
+      "category": "healing",
+      "srcBase": "/audio/beds/l_bronze_gravity",
+      "hasM4a": true,
+      "defaultGain": 0.68,
+      "tags": [
+        "healing",
+        "deep",
+        "lyria"
+      ],
+      "opusBytes": 203680
+    },
+    {
+      "id": "l_midnight_felt",
+      "name": "深夜毛毡轻弦",
+      "type": "bed",
+      "category": "healing",
+      "srcBase": "/audio/beds/l_midnight_felt",
+      "hasM4a": true,
+      "defaultGain": 0.68,
+      "tags": [
+        "healing",
+        "warm",
+        "lyria"
+      ],
+      "opusBytes": 230210
+    },
+    {
+      "id": "l_velvet_bronze_sanctuary",
+      "name": "天鹅绒青铜颂钵",
+      "type": "bed",
+      "category": "healing",
+      "srcBase": "/audio/beds/l_velvet_bronze_sanctuary",
+      "hasM4a": true,
+      "defaultGain": 0.68,
+      "tags": [
+        "healing",
+        "deep",
+        "lyria"
+      ],
+      "opusBytes": 185233
+    },
+    {
+      "id": "l_weight_of_bronze",
+      "name": "雨夜青铜手碟",
+      "type": "bed",
+      "category": "healing",
+      "srcBase": "/audio/beds/l_weight_of_bronze",
+      "hasM4a": true,
+      "defaultGain": 0.68,
+      "tags": [
+        "healing",
+        "deep",
+        "lyria"
+      ],
+      "opusBytes": 206944
+    },
+    {
+      "id": "m_singing_bowl",
+      "name": "静心颂钵",
+      "type": "bed",
+      "category": "healing",
+      "srcBase": "/audio/beds/m_singing_bowl",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "healing",
+        "deep"
+      ],
+      "opusBytes": 153334
+    },
+    {
+      "id": "m_temple",
+      "name": "古刹钟韵",
+      "type": "bed",
+      "category": "healing",
+      "srcBase": "/audio/beds/m_temple",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "healing",
+        "cozy"
+      ],
+      "opusBytes": 161832
+    },
+    {
+      "id": "m_underwater",
+      "name": "深海潜流",
+      "type": "bed",
+      "category": "healing",
+      "srcBase": "/audio/beds/m_underwater",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "water",
+        "deep"
+      ],
+      "opusBytes": 178033
+    },
+    {
+      "id": "m_whale",
+      "name": "深海鲸歌",
+      "type": "bed",
+      "category": "healing",
+      "srcBase": "/audio/beds/m_whale",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature",
+        "deep"
+      ],
+      "opusBytes": 194069
+    },
+    {
+      "id": "m_wind_chimes",
+      "name": "屋檐风铃",
+      "type": "bed",
+      "category": "healing",
+      "srcBase": "/audio/beds/m_wind_chimes",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "healing",
+        "crisp"
+      ],
+      "opusBytes": 230625
+    },
+    {
+      "id": "b_coffee_shop",
+      "name": "街角咖啡屋",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/b_coffee_shop",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "cozy",
+        "focus"
+      ],
+      "opusBytes": 110644
+    },
+    {
+      "id": "b_train",
+      "name": "夜班列车",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/b_train",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "transit",
+        "deep"
+      ],
+      "opusBytes": 42640
+    },
+    {
+      "id": "m_boiling_water",
+      "name": "茶壶煮水",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_boiling_water",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "cozy",
+        "water"
+      ],
+      "opusBytes": 121187
+    },
+    {
+      "id": "m_cafe",
+      "name": "深夜咖啡馆",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_cafe",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "cozy",
+        "focus"
+      ],
+      "opusBytes": 126111
+    },
+    {
+      "id": "m_cat_purring",
+      "name": "炉边猫呼噜",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_cat_purring",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "cozy",
+        "asmr"
+      ],
+      "opusBytes": 141704
+    },
+    {
+      "id": "m_ceiling_fan",
+      "name": "老式吊扇",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_ceiling_fan",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "cozy",
+        "deep"
+      ],
+      "opusBytes": 84983
+    },
+    {
+      "id": "m_inside_a_train",
+      "name": "绿皮夜车车厢",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_inside_a_train",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "transit",
+        "deep"
+      ],
+      "opusBytes": 139483
+    },
+    {
+      "id": "m_laundry_room",
+      "name": "洗衣房低鸣",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_laundry_room",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "cozy",
+        "deep"
+      ],
+      "opusBytes": 140900
+    },
+    {
+      "id": "m_library",
+      "name": "旧图书馆",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_library",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "cozy",
+        "focus"
+      ],
+      "opusBytes": 137068
+    },
+    {
+      "id": "m_office",
+      "name": "静谧书房",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_office",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "focus"
+      ],
+      "opusBytes": 149445
+    },
+    {
+      "id": "m_rain_on_car_roof",
+      "name": "雨打车顶",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_rain_on_car_roof",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "rain",
+        "transit"
+      ],
+      "opusBytes": 63532
+    },
+    {
+      "id": "m_train",
+      "name": "铁轨行进",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_train",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "transit",
+        "deep"
+      ],
+      "opusBytes": 134560
+    },
+    {
+      "id": "m_windshield_wipers",
+      "name": "雨夜雨刮器",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/m_windshield_wipers",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "transit",
+        "crisp"
+      ],
+      "opusBytes": 105196
+    },
+    {
+      "id": "vinyl",
+      "name": "房间暖底噪",
+      "type": "bed",
+      "category": "indoor",
+      "srcBase": "/audio/beds/room_tone",
+      "hasM4a": false,
+      "defaultGain": 0.18,
+      "tags": [
+        "warm",
+        "cozy"
+      ]
+    },
+    {
+      "id": "b_birds",
+      "name": "清晨林鸟",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/b_birds",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "nature"
+      ],
+      "opusBytes": 145154
+    },
+    {
+      "id": "b_boat",
+      "name": "港湾轻舟",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/b_boat",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "water"
+      ],
+      "opusBytes": 136873
+    },
+    {
+      "id": "b_fireplace",
+      "name": "木屋壁炉",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/b_fireplace",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "fire",
+        "cozy"
+      ],
+      "opusBytes": 120085
+    },
+    {
+      "id": "b_rain",
+      "name": "绵密夜雨",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/b_rain",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "rain"
+      ],
+      "opusBytes": 144447
+    },
+    {
+      "id": "b_storm",
+      "name": "雷雨交加",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/b_storm",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "rain",
+        "deep"
+      ],
+      "opusBytes": 141878
+    },
+    {
+      "id": "b_stream",
+      "name": "清泉流水",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/b_stream",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "nature",
+        "water"
+      ],
+      "opusBytes": 179938
+    },
+    {
+      "id": "b_summer_night",
+      "name": "夏夜虫鸣",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/b_summer_night",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "nature"
+      ],
+      "opusBytes": 182921
+    },
+    {
+      "id": "b_waves",
+      "name": "夜海潮汐",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/b_waves",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "water"
+      ],
+      "opusBytes": 138612
+    },
+    {
+      "id": "b_wind",
+      "name": "山谷夜风",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/b_wind",
+      "hasM4a": true,
+      "defaultGain": 0.6,
+      "tags": [
+        "wind"
+      ],
+      "opusBytes": 94196
+    },
+    {
+      "id": "fire",
+      "name": "炉火底燃",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/fire_bed",
+      "hasM4a": false,
+      "defaultGain": 0.78,
+      "tags": [
+        "fire",
+        "cozy"
+      ]
+    },
+    {
+      "id": "m_birds",
+      "name": "林间鸟鸣",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_birds",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature"
+      ],
+      "opusBytes": 201971
+    },
+    {
+      "id": "m_crickets",
+      "name": "夏夜蟋蟀",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_crickets",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature"
+      ],
+      "opusBytes": 227653
+    },
+    {
+      "id": "m_droplets",
+      "name": "洞穴水滴",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_droplets",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature",
+        "water",
+        "crisp"
+      ],
+      "opusBytes": 174934
+    },
+    {
+      "id": "m_frog",
+      "name": "夏夜蛙鸣",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_frog",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature"
+      ],
+      "opusBytes": 164893
+    },
+    {
+      "id": "m_heavy_rain",
+      "name": "倾盆暴雨",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_heavy_rain",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "rain"
+      ],
+      "opusBytes": 140608
+    },
+    {
+      "id": "m_jungle",
+      "name": "热带雨林",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_jungle",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature"
+      ],
+      "opusBytes": 168244
+    },
+    {
+      "id": "m_light_rain",
+      "name": "细雨微澜",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_light_rain",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "rain"
+      ],
+      "opusBytes": 138949
+    },
+    {
+      "id": "m_night_village",
+      "name": "静谧夜村",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_night_village",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature",
+        "cozy"
+      ],
+      "opusBytes": 144130
+    },
+    {
+      "id": "m_owl",
+      "name": "深夜猫头鹰",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_owl",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature"
+      ],
+      "opusBytes": 45270
+    },
+    {
+      "id": "m_rain_on_leaves",
+      "name": "雨打芭蕉",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_rain_on_leaves",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "rain",
+        "nature"
+      ],
+      "opusBytes": 169936
+    },
+    {
+      "id": "m_rain_on_tent",
+      "name": "雨打帐篷",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_rain_on_tent",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "rain",
+        "cozy"
+      ],
+      "opusBytes": 171266
+    },
+    {
+      "id": "m_rain_on_umbrella",
+      "name": "撑伞听雨",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_rain_on_umbrella",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "rain",
+        "crisp"
+      ],
+      "opusBytes": 215662
+    },
+    {
+      "id": "m_rain_on_window",
+      "name": "雨滴敲窗",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_rain_on_window",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "rain",
+        "indoor"
+      ],
+      "opusBytes": 151747
+    },
+    {
+      "id": "m_river",
+      "name": "山涧溪流",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_river",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature",
+        "water"
+      ],
+      "opusBytes": 174740
+    },
+    {
+      "id": "m_rowing_boat",
+      "name": "木舟轻划",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_rowing_boat",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "water",
+        "cozy"
+      ],
+      "opusBytes": 140274
+    },
+    {
+      "id": "m_sailboat",
+      "name": "夜海帆船",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_sailboat",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "water",
+        "wind"
+      ],
+      "opusBytes": 148000
+    },
+    {
+      "id": "m_seagulls",
+      "name": "海鸥远鸣",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_seagulls",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature"
+      ],
+      "opusBytes": 120564
+    },
+    {
+      "id": "m_thunder",
+      "name": "远空闷雷",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_thunder",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "rain",
+        "deep"
+      ],
+      "opusBytes": 138748
+    },
+    {
+      "id": "m_waterfall",
+      "name": "林间瀑布",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_waterfall",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature",
+        "water"
+      ],
+      "opusBytes": 141573
+    },
+    {
+      "id": "m_waves",
+      "name": "远岸海浪",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_waves",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature",
+        "water"
+      ],
+      "opusBytes": 139529
+    },
+    {
+      "id": "m_wind_in_trees",
+      "name": "风吹林梢",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/m_wind_in_trees",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature",
+        "wind"
+      ],
+      "opusBytes": 145111
+    },
+    {
+      "id": "rainHeavy",
+      "name": "倾盆水帘",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/rain_heavy_bed",
+      "hasM4a": false,
+      "defaultGain": 0.6,
+      "tags": [
+        "rain"
+      ]
+    },
+    {
+      "id": "rainLight",
+      "name": "微雨沾檐",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/rain_light_bed",
+      "hasM4a": false,
+      "defaultGain": 0.56,
+      "tags": [
+        "rain"
+      ]
+    },
+    {
+      "id": "rainMid",
+      "name": "雨夜敲窗",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/rain_bed",
+      "hasM4a": false,
+      "defaultGain": 0.62,
+      "tags": [
+        "rain"
+      ]
+    },
+    {
+      "id": "sea",
+      "name": "夜海潮涌",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/sea_bed",
+      "hasM4a": false,
+      "defaultGain": 0.7,
+      "tags": [
+        "water"
+      ]
+    },
+    {
+      "id": "wind",
+      "name": "山风穿雾",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/wind_bed",
+      "hasM4a": false,
+      "defaultGain": 0.42,
+      "tags": [
+        "wind"
+      ]
+    },
+    {
+      "id": "windHowl",
+      "name": "朔风呼啸",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/wind_howl_bed",
+      "hasM4a": false,
+      "defaultGain": 0.48,
+      "tags": [
+        "wind"
+      ]
+    },
+    {
+      "id": "windTrees",
+      "name": "夜风拂林",
+      "type": "bed",
+      "category": "nature",
+      "srcBase": "/audio/beds/wind_trees_bed",
+      "hasM4a": false,
+      "defaultGain": 0.46,
+      "tags": [
+        "wind",
+        "nature"
+      ]
+    },
+    {
+      "id": "a_painting_01",
+      "name": "画笔轻扫 01",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_painting_01",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "brushing"
+      ],
+      "opusBytes": 100520
+    },
+    {
+      "id": "a_painting_02",
+      "name": "画笔轻扫 02",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_painting_02",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "brushing"
+      ],
+      "opusBytes": 82489
+    },
+    {
+      "id": "a_painting_03",
+      "name": "画笔轻扫 03",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_painting_03",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "brushing"
+      ],
+      "opusBytes": 91387
+    },
+    {
+      "id": "a_rotating_01",
+      "name": "指尖旋转 01",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_rotating_01",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "crisp"
+      ],
+      "opusBytes": 89491
+    },
+    {
+      "id": "a_rotating_02",
+      "name": "指尖旋转 02",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_rotating_02",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "crisp"
+      ],
+      "opusBytes": 77234
+    },
+    {
+      "id": "a_rotating_03",
+      "name": "指尖旋转 03",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_rotating_03",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "crisp"
+      ],
+      "opusBytes": 78678
+    },
+    {
+      "id": "a_scratching_01",
+      "name": "细密刮擦 01",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_scratching_01",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "sensitive_scrape"
+      ],
+      "opusBytes": 79165
+    },
+    {
+      "id": "a_scratching_02",
+      "name": "细密刮擦 02",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_scratching_02",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "sensitive_scrape"
+      ],
+      "opusBytes": 78525
+    },
+    {
+      "id": "a_scratching_03",
+      "name": "细密刮擦 03",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_scratching_03",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "sensitive_scrape"
+      ],
+      "opusBytes": 67696
+    },
+    {
+      "id": "a_spraying_01",
+      "name": "水雾轻喷 01",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_spraying_01",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "water"
+      ],
+      "opusBytes": 74913
+    },
+    {
+      "id": "a_spraying_02",
+      "name": "水雾轻喷 02",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_spraying_02",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "water"
+      ],
+      "opusBytes": 77191
+    },
+    {
+      "id": "a_spraying_03",
+      "name": "水雾轻喷 03",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/a_spraying_03",
+      "hasM4a": true,
+      "defaultGain": 0.66,
+      "tags": [
+        "asmr",
+        "water"
+      ],
+      "opusBytes": 69602
+    },
+    {
+      "id": "m_bubbles",
+      "name": "水中气泡",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/m_bubbles",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "water",
+        "crisp"
+      ],
+      "opusBytes": 61908
+    },
+    {
+      "id": "m_clock",
+      "name": "老式挂钟",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/m_clock",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "crisp",
+        "focus"
+      ],
+      "opusBytes": 121531
+    },
+    {
+      "id": "m_keyboard",
+      "name": "机械键盘",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/m_keyboard",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "crisp",
+        "focus",
+        "asmr"
+      ],
+      "opusBytes": 90866
+    },
+    {
+      "id": "m_paper",
+      "name": "翻阅纸张",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/m_paper",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "crisp",
+        "asmr"
+      ],
+      "opusBytes": 95861
+    },
+    {
+      "id": "m_slide_projector",
+      "name": "老式幻灯机",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/m_slide_projector",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "crisp",
+        "warm"
+      ],
+      "opusBytes": 146082
+    },
+    {
+      "id": "m_typewriter",
+      "name": "老式打字机",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/m_typewriter",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "crisp",
+        "focus",
+        "asmr"
+      ],
+      "opusBytes": 166721
+    },
+    {
+      "id": "m_vinyl_effect",
+      "name": "黑胶底噪",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/m_vinyl_effect",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "cozy",
+        "warm"
+      ],
+      "opusBytes": 176660
+    },
+    {
+      "id": "m_walk_in_snow",
+      "name": "雪地漫步",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/m_walk_in_snow",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature",
+        "crisp"
+      ],
+      "opusBytes": 149312
+    },
+    {
+      "id": "m_walk_on_gravel",
+      "name": "碎石漫步",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/m_walk_on_gravel",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature",
+        "crisp"
+      ],
+      "opusBytes": 161919
+    },
+    {
+      "id": "m_walk_on_leaves",
+      "name": "落叶脚步",
+      "type": "bed",
+      "category": "tactile",
+      "srcBase": "/audio/beds/m_walk_on_leaves",
+      "hasM4a": true,
+      "defaultGain": 0.62,
+      "tags": [
+        "nature",
+        "crisp"
+      ],
+      "opusBytes": 143664
+    },
+    {
+      "id": "c_bell1",
+      "name": "清脆铜铃",
+      "type": "event",
+      "category": "tactile",
+      "srcBase": "/audio/events/c_bell1",
+      "hasM4a": true,
+      "defaultGain": 0.55,
+      "tags": [
+        "asmr",
+        "crisp"
+      ],
+      "opusBytes": 118827
+    },
+    {
+      "id": "c_metal1",
+      "name": "金属轻敲",
+      "type": "event",
+      "category": "tactile",
+      "srcBase": "/audio/events/c_metal1",
+      "hasM4a": true,
+      "defaultGain": 0.55,
+      "tags": [
+        "asmr",
+        "crisp"
+      ],
+      "opusBytes": 2843
+    },
+    {
+      "id": "c_steel1",
+      "name": "钢片微响",
+      "type": "event",
+      "category": "tactile",
+      "srcBase": "/audio/events/c_steel1",
+      "hasM4a": true,
+      "defaultGain": 0.55,
+      "tags": [
+        "asmr",
+        "crisp"
+      ],
+      "opusBytes": 7103
+    },
+    {
+      "id": "c_switch1",
+      "name": "机械开关咔嗒",
+      "type": "event",
+      "category": "tactile",
+      "srcBase": "/audio/events/c_switch1",
+      "hasM4a": true,
+      "defaultGain": 0.55,
+      "tags": [
+        "asmr",
+        "crisp"
+      ],
+      "opusBytes": 2321
+    },
+    {
+      "id": "synth_bowl_high",
+      "name": "铜磬清透泛音",
+      "type": "synth",
+      "category": "healing",
+      "synthPreset": "synth_bowl_high",
+      "defaultGain": 0.5,
+      "tags": [
+        "healing",
+        "crisp"
+      ]
+    },
+    {
+      "id": "synth_bowl_low",
+      "name": "藏式大颂钵低音",
+      "type": "synth",
+      "category": "healing",
+      "synthPreset": "synth_bowl_low",
+      "defaultGain": 0.65,
+      "tags": [
+        "healing",
+        "deep"
+      ]
+    },
+    {
+      "id": "synth_bowl_mid",
+      "name": "青铜颂钵中音",
+      "type": "synth",
+      "category": "healing",
+      "synthPreset": "synth_bowl_mid",
+      "defaultGain": 0.6,
+      "tags": [
+        "healing",
+        "deep"
+      ]
+    },
+    {
+      "id": "synth_chime_bamboo",
+      "name": "竹筒风铃慢撞",
+      "type": "synth",
+      "category": "healing",
+      "synthPreset": "synth_chime_bamboo",
+      "defaultGain": 0.58,
+      "tags": [
+        "healing",
+        "warm"
+      ]
+    },
+    {
+      "id": "synth_chime_glass",
+      "name": "玻璃风铃轻摇",
+      "type": "synth",
+      "category": "healing",
+      "synthPreset": "synth_chime_glass",
+      "defaultGain": 0.55,
+      "tags": [
+        "healing",
+        "crisp"
+      ]
+    },
+    {
+      "id": "synth_handpan_note",
+      "name": "手碟稀疏单音",
+      "type": "synth",
+      "category": "healing",
+      "synthPreset": "synth_handpan_note",
+      "defaultGain": 0.6,
+      "tags": [
+        "healing",
+        "deep"
+      ]
+    },
+    {
+      "id": "synth_tea_pour",
+      "name": "茶壶倾倒气泡",
+      "type": "synth",
+      "category": "indoor",
+      "synthPreset": "synth_tea_pour",
+      "defaultGain": 0.58,
+      "tags": [
+        "water",
+        "cozy"
+      ]
+    },
+    {
+      "id": "synth_distant_thunder",
+      "name": "远山低频闷雷",
+      "type": "synth",
+      "category": "nature",
+      "synthPreset": "synth_distant_thunder",
+      "defaultGain": 0.55,
+      "tags": [
+        "rain",
+        "deep"
+      ]
+    },
+    {
+      "id": "synth_eaves_drop",
+      "name": "屋檐深水滴落",
+      "type": "synth",
+      "category": "nature",
+      "synthPreset": "synth_eaves_drop",
+      "defaultGain": 0.55,
+      "tags": [
+        "water",
+        "crisp"
+      ]
+    },
+    {
+      "id": "synth_pine_gust",
+      "name": "松林阵风拂过",
+      "type": "synth",
+      "category": "nature",
+      "synthPreset": "synth_pine_gust",
+      "defaultGain": 0.52,
+      "tags": [
+        "wind",
+        "nature"
+      ]
+    },
+    {
+      "id": "synth_raindrop",
+      "name": "合成雨滴轻落",
+      "type": "synth",
+      "category": "nature",
+      "synthPreset": "synth_raindrop",
+      "defaultGain": 0.45,
+      "tags": [
+        "rain",
+        "water"
+      ]
+    },
+    {
+      "id": "synth_wood_crackle",
+      "name": "炉火火星爆裂",
+      "type": "synth",
+      "category": "nature",
+      "synthPreset": "synth_wood_crackle",
+      "defaultGain": 0.55,
+      "tags": [
+        "fire",
+        "crisp"
+      ]
+    },
+    {
+      "id": "synth_radio_sweep",
+      "name": "短波调台静电",
+      "type": "synth",
+      "category": "radio",
+      "synthPreset": "synth_radio_sweep",
+      "defaultGain": 0.4,
+      "tags": [
+        "warm"
+      ]
+    },
+    {
+      "id": "synth_clock_tick",
+      "name": "老式挂钟滴答",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_clock_tick",
+      "defaultGain": 0.55,
+      "tags": [
+        "focus",
+        "crisp"
+      ]
+    },
+    {
+      "id": "synth_ear_brush",
+      "name": "双耳鹅毛棒采耳",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_ear_brush",
+      "defaultGain": 0.72,
+      "tags": [
+        "asmr",
+        "brushing",
+        "ear_care"
+      ]
+    },
+    {
+      "id": "synth_ear_cotton",
+      "name": "耳道大棉棒揉擦",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_ear_cotton",
+      "defaultGain": 0.72,
+      "tags": [
+        "asmr",
+        "brushing",
+        "ear_care"
+      ]
+    },
+    {
+      "id": "synth_kraft_crinkle",
+      "name": "揉搓牛皮纸",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_kraft_crinkle",
+      "defaultGain": 0.55,
+      "tags": [
+        "asmr",
+        "crisp",
+        "sensitive_scrape"
+      ]
+    },
+    {
+      "id": "synth_page_turn",
+      "name": "旧书轻柔翻页",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_page_turn",
+      "defaultGain": 0.6,
+      "tags": [
+        "asmr",
+        "crisp",
+        "focus"
+      ]
+    },
+    {
+      "id": "synth_pen_scratch",
+      "name": "钢笔划过纸面",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_pen_scratch",
+      "defaultGain": 0.55,
+      "tags": [
+        "asmr",
+        "focus",
+        "sensitive_scrape"
+      ]
+    },
+    {
+      "id": "synth_pencil_write",
+      "name": "铅笔沙沙写字",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_pencil_write",
+      "defaultGain": 0.6,
+      "tags": [
+        "asmr",
+        "focus",
+        "brushing"
+      ]
+    },
+    {
+      "id": "synth_pocket_watch",
+      "name": "怀表细密秒针",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_pocket_watch",
+      "defaultGain": 0.45,
+      "tags": [
+        "focus",
+        "crisp"
+      ]
+    },
+    {
+      "id": "synth_ratchet",
+      "name": "精密棘轮刻度",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_ratchet",
+      "defaultGain": 0.45,
+      "tags": [
+        "crisp"
+      ]
+    },
+    {
+      "id": "synth_tap_bamboo",
+      "name": "空心竹筒轻敲",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_tap_bamboo",
+      "defaultGain": 0.6,
+      "tags": [
+        "asmr",
+        "crisp",
+        "tapping"
+      ]
+    },
+    {
+      "id": "synth_tap_ceramic",
+      "name": "陶瓷茶杯轻碰",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_tap_ceramic",
+      "defaultGain": 0.55,
+      "tags": [
+        "asmr",
+        "crisp",
+        "tapping"
+      ]
+    },
+    {
+      "id": "synth_tap_desk",
+      "name": "指腹慢敲书桌",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_tap_desk",
+      "defaultGain": 0.6,
+      "tags": [
+        "asmr",
+        "tapping"
+      ]
+    },
+    {
+      "id": "synth_tap_glass",
+      "name": "指甲轻敲玻璃杯",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_tap_glass",
+      "defaultGain": 0.55,
+      "tags": [
+        "asmr",
+        "crisp",
+        "tapping"
+      ]
+    },
+    {
+      "id": "synth_tap_hollow_wood",
+      "name": "空心木块轻敲",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_tap_hollow_wood",
+      "defaultGain": 0.65,
+      "tags": [
+        "asmr",
+        "crisp",
+        "tapping"
+      ]
+    },
+    {
+      "id": "synth_tap_keycap",
+      "name": "机械键帽咔嗒",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_tap_keycap",
+      "defaultGain": 0.55,
+      "tags": [
+        "asmr",
+        "crisp",
+        "focus"
+      ]
+    },
+    {
+      "id": "synth_tap_metal",
+      "name": "细金属轻叮",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_tap_metal",
+      "defaultGain": 0.45,
+      "tags": [
+        "asmr",
+        "crisp",
+        "tapping"
+      ]
+    },
+    {
+      "id": "synth_tap_solid_wood",
+      "name": "实木桌面指敲",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_tap_solid_wood",
+      "defaultGain": 0.6,
+      "tags": [
+        "asmr",
+        "crisp",
+        "tapping"
+      ]
+    },
+    {
+      "id": "synth_typewriter_bell",
+      "name": "打字机回车叮响",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_typewriter_bell",
+      "defaultGain": 0.5,
+      "tags": [
+        "crisp",
+        "warm"
+      ]
+    },
+    {
+      "id": "synth_vinyl_pop",
+      "name": "黑胶随机爆豆",
+      "type": "synth",
+      "category": "tactile",
+      "synthPreset": "synth_vinyl_pop",
+      "defaultGain": 0.5,
+      "tags": [
+        "warm",
+        "cozy"
+      ]
+    }
+  ]
+}

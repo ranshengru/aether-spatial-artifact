@@ -1,0 +1,8 @@
+PubMed Database License & Terms Notification
+Timestamp: 2026-12-03T20:36:50+08:00
+
+Please review the PubMed disclaimer and NCBI policies before using retrieved data:
+- PubMed Disclaimer: https://pubmed.ncbi.nlm.nih.gov/disclaimer/
+- NCBI Policies and Disclaimers: https://www.ncbi.nlm.nih.gov/home/about/policies/
+
+Always check the individual license of each retrieved paper for any copyright or reuse restrictions.
